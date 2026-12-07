@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.sunrun.security"
-version = "1.0.6"
+version = "1.0.7"
 
 java {
     toolchain {
@@ -34,6 +34,7 @@ dependencies {
     implementation("software.amazon.awssdk:sns:2.31.50") {
         exclude(group = "software.amazon.awssdk", module = "netty-nio-client")
     }
+    implementation("software.amazon.awssdk:url-connection-client:2.31.50")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.18.11")
     implementation("org.slf4j:slf4j-api:2.0.17")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
