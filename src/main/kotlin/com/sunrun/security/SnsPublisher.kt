@@ -3,6 +3,7 @@ package com.sunrun.security
 import com.fasterxml.jackson.databind.ObjectMapper
 import software.amazon.awssdk.awscore.exception.AwsServiceException
 import software.amazon.awssdk.core.exception.SdkClientException
+import software.amazon.awssdk.http.urlconnection.UrlConnectionHttpClient
 import software.amazon.awssdk.services.sns.SnsClient
 import software.amazon.awssdk.services.sns.model.PublishRequest
 import java.time.Instant
@@ -38,7 +39,10 @@ class AwsSnsTransport(
     }
 
     private fun buildClient(region: String): SnsClient =
-        SnsClient.builder().region(software.amazon.awssdk.regions.Region.of(region)).build()
+        SnsClient.builder()
+            .region(software.amazon.awssdk.regions.Region.of(region))
+            .httpClient(UrlConnectionHttpClient.builder().build())
+            .build()
 
     override fun publish(topicArn: String, region: String, message: String) {
         val client = clients.getOrPut(region) { buildClient(region) }
